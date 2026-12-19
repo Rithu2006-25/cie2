@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bakery Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff0dc;
+            text-align: center;
+        }
+        h1 {
+            color: brown;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+        button {
+            background: brown;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sweet Bakery</h1>
+    <h3>Bakery Management System</h3>
+
+    <div class="container">
+        <h2>Order Details</h2>
+
+        <label>Select Product:</label><br><br>
+        <select id="product">
+            <option value="50">Cake - ₹50</option>
+            <option value="20">Bread - ₹20</option>
+            <option value="15">Cookies - ₹15</option>
+            <option value="30">Pizza - ₹30</option>
+        </select>
+
+        <br><br>
+
+        <label>Quantity:</label><br><br>
+        <input type="number" id="quantity" value="1" min="1">
+
+        <br><br>
+
+        <button onclick="calculate()">Calculate Bill</button>
+
+        <h3 id="total">Total: ₹0</h3>
+    </div>
+
+    <script>
+        function calculate() {
+            let price = document.getElementById("product").value;
+            let quantity = document.getElementById("quantity").value;
+
+            let total = price * quantity;
+
+            document.getElementById("total").innerHTML =
+                "Total: ₹" + total;
+        }
+    </script>
+
+</body>
+</html>
